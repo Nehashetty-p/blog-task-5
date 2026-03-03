@@ -12,10 +12,9 @@ if (isset($_POST['add_post'])) {
     $title = $_POST['title'];
     $content = $_POST['content'];
 
-    $query = "INSERT INTO posts (title, content) 
-              VALUES ('$title', '$content')";
-
-    if (mysqli_query($conn, $query)) {
+   $stmt = $conn->prepare("INSERT INTO posts (title, content) VALUES (?, ?)");
+$stmt->bind_param("ss", $title, $content);
+$stmt->execute();{
         echo "Post added successfully!";
     } else {
         echo "Error: " . mysqli_error($conn);

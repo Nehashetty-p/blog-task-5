@@ -2,20 +2,33 @@
 session_start();
 include "db.php";
 
-// protect page
+// Check if user is logged in
 if (!isset($_SESSION['username'])) {
     header("Location: login.php");
     exit();
 }
 
-// get post id
-$id = $_GET['id'];
+// Allow only admin to delete
+if ($_SESSION['role'] != "admin") {
+    die("Access Denied! Admins only.");
+}
 
-// delete post
-$query = "DELETE FROM posts WHERE id=$id";
-mysqli_query($conn, $query);
+// Check if ID is provided
+if (isset($_GET['id'])) {
 
-// redirect back to posts page
-header("Location: posts.php");
-exit();
+    $id = $_GET['id'];
+
+    // Prepared statement for delete
+    $stmt = $conn->prepare("DELETE FROM posts WHERE id = ?");
+    $stmt->bind_param("i", $id);
+
+    if ($stmt->execute()) {
+        header("Location: posts.php");
+        exit();
+    } else {
+        echo "Error deleting post.";
+    }
+
+    $stmt->close();
+}
 ?>

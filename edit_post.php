@@ -20,8 +20,9 @@ if (isset($_POST['update_post'])) {
     $title = $_POST['title'];
     $content = $_POST['content'];
 
-    $query = "UPDATE posts SET title='$title', content='$content' WHERE id=$id";
-    mysqli_query($conn, $query);
+  $stmt = $conn->prepare("UPDATE posts SET title=?, content=? WHERE id=?");
+$stmt->bind_param("ssi", $title, $content, $id);
+$stmt->execute();
 
     header("Location: posts.php");
     exit();
