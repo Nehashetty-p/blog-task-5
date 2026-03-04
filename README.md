@@ -1,25 +1,21 @@
-# Task 2 – CRUD Blog Application
+ Task 5 – UI Improvements & Blog Enhancements
 
-This project is a PHP & MySQL based CRUD blog application developed as part of my Web Development Internship.
+This project is part of my Web Development Internship.
 
-## Features
+In this task, I improved the blog application by enhancing the user interface and overall user experience.
+
+ Features
+
 - User Registration and Login
 - Secure password hashing
 - Create, Read, Update, Delete blog posts
-- Session based authentication
-- MySQL database integration
+- Search functionality
+- Pagination for posts
+- Responsive UI using Bootstrap
 
-## Technologies Used
+ Technologies Used
+
 - PHP
 - MySQL
 - HTML
-- CSS
-- XAMPP
-
-## Database
-Database Name: blog
-
-Tables:
-- users (id, username, password)
-- posts (id, title, content, created_at)
-
+- Bootstrap
