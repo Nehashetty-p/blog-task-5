@@ -41,19 +41,33 @@ $result = mysqli_query($conn, $query);
 
 <body>
 
+<nav class="navbar navbar-dark bg-dark">
+<div class="container">
+
+<a class="navbar-brand" href="#">My Blog</a>
+
+<div>
+<a href="posts.php" class="btn btn-light btn-sm">Posts</a>
+<a href="add_post.php" class="btn btn-success btn-sm">Add Post</a>
+<a href="logout.php" class="btn btn-danger btn-sm">Logout</a>
+</div>
+
+</div>
+</nav>
+
 <div class="container mt-4">
 
 <h2>All Blog Posts</h2>
 
-<p>
-<a href="add_post.php">➕ Add New Post</a> |
-<a href="dashboard.php">🏠 Dashboard</a> |
-<a href="logout.php">🚪 Logout</a>
-</p>
+<form method="GET" class="d-flex mb-3">
 
-<form method="GET" class="mb-3">
-<input type="text" name="search" placeholder="Search posts..." value="<?php echo $search; ?>">
-<button type="submit">Search</button>
+<input type="text" name="search"
+class="form-control me-2"
+placeholder="Search posts..."
+value="<?php echo $search; ?>">
+
+<button class="btn btn-primary">Search</button>
+
 </form>
 
 <hr>
@@ -64,19 +78,17 @@ if(mysqli_num_rows($result) > 0){
 while($row = mysqli_fetch_assoc($result)){
 ?>
 
-<div class="card mb-3">
+<div class="card mb-3 shadow">
 
 <div class="card-body">
 
-<h5><?php echo $row['title']; ?></h5>
+<h4 class="card-title"><?php echo $row['title']; ?></h4>
 
-<p><?php echo $row['content']; ?></p>
+<p class="card-text"><?php echo $row['content']; ?></p>
 
-<small>
-Posted on: <?php echo $row['created_at']; ?>
-</small>
-
-<br><br>
+<p class="text-muted">
+Posted on <?php echo $row['created_at']; ?>
+</p>
 
 <a href="edit_post.php?id=<?php echo $row['id']; ?>" class="btn btn-warning btn-sm">Edit</a>
 
@@ -101,7 +113,7 @@ $total_rows = mysqli_num_rows($count_result);
 $total_pages = ceil($total_rows / $limit);
 
 for ($i = 1; $i <= $total_pages; $i++) {
-echo "<a href='posts.php?page=$i'>$i</a> ";
+echo "<a class='btn btn-outline-primary btn-sm me-1' href='posts.php?page=$i'>$i</a>";
 }
 ?>
 
